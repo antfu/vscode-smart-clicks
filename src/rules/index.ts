@@ -13,6 +13,8 @@ import { jsAssignHandler } from './js-assign'
 import { jsBlockHandler } from './js-block'
 import { jsColonHandler } from './js-colon'
 import { jsxTagPairHandler } from './jsx-tag-pair'
+import { urlPathHandler } from './url-path'  
+
 
 export const handlers: Handler[] = [
   // html
@@ -30,6 +32,7 @@ export const handlers: Handler[] = [
   // general
   dashHandler,
   bracketPairHandler,
+  urlPathHandler, 
 ]
 
 function stringify(range: Range | Selection) {
