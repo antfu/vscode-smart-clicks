@@ -4,6 +4,7 @@ import { toArray } from '@antfu/utils'
 import { workspace } from 'vscode'
 import { log } from '../log'
 import { bracketPairHandler } from './bracket-pair'
+import { colorHandler } from './color'
 import { dashHandler } from './dash'
 import { htmlAttrHandler } from './html-attr'
 import { htmlElementHandler } from './html-element'
@@ -28,6 +29,7 @@ export const handlers: Handler[] = [
   jsColonHandler,
 
   // general
+  colorHandler,
   dashHandler,
   bracketPairHandler,
 ]
