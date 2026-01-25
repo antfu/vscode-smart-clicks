@@ -110,6 +110,11 @@
               "type": "boolean",
               "default": true,
               "description": "Matches JSX elements' start and end tags.\n\n```jsx\n  ▽\n(<Flex.Item>Hi</Flex.Item>)\n  └───────┘     └───────┘\n```"
+            },
+            "url-path": {
+              "type": "boolean",
+              "default": true,
+              "description": "URLs and file paths.\n\n```\n          ▽\nhttps://example.com/path\n└──────────────────────┘\n```\n\n```\n   ▽\n./src/file.ts\n└───────────┘\n```"
             }
           },
           "description": "Rule toggles"
