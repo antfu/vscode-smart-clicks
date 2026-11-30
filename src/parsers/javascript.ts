@@ -28,6 +28,8 @@ export function parseJS(code: string, id: string, start = 0): AstRoot {
     {
       sourceType: 'unambiguous',
       plugins: [
+        'decorators',
+        'decoratorAutoAccessors',
         'jsx',
         'typescript',
       ],
