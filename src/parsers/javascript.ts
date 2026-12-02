@@ -22,17 +22,24 @@ export const jsParser: Parser = {
   },
 }
 
+function parseWithDecorators(code: string, decorators: 'decorators' | 'decorators-legacy') {
+  return parse(code, {
+    sourceType: 'unambiguous',
+    plugins: [decorators, 'decoratorAutoAccessors', 'jsx', 'typescript'],
+  })
+}
+
 export function parseJS(code: string, id: string, start = 0): AstRoot {
-  const root = parse(
-    code,
-    {
-      sourceType: 'unambiguous',
-      plugins: [
-        'jsx',
-        'typescript',
-      ],
-    },
-  )
+  let root
+  try {
+    root = parseWithDecorators(code, 'decorators')
+  }
+  catch (error) {
+    if (!(error instanceof SyntaxError && 'reasonCode' in error && error.reasonCode === 'UnsupportedParameterDecorator'))
+      throw error
+
+    root = parseWithDecorators(code, 'decorators-legacy')
+  }
   return {
     type: 'js',
     id,
