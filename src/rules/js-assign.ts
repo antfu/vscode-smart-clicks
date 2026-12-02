@@ -9,6 +9,7 @@ const supportedNodeType = [
   'VariableDeclaration',
   'AssignmentExpression',
   'ClassProperty',
+  'ClassAccessorProperty',
 ]
 
 /**
